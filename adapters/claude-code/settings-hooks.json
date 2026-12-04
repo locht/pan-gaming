@@ -1,0 +1,16 @@
+{
+  "_comment": "Claude Code hook example — chạy game-check trước mỗi Edit/Write/MultiEdit trên file code. Điều chỉnh path tới pan-gaming tools/.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash /path/to/pan-gaming/tools/hook-game-check.sh"
+          }
+        ]
+      }
+    ]
+  }
+}

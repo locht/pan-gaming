@@ -1,0 +1,40 @@
+# pan-gaming CI scan — copy file này vào .github/workflows/ của PROJECT GAME.
+# Yêu cầu: đã chạy `pan-gaming/tools/sync.sh <project>` (tạo .pan-gaming/scripts/).
+# Chạy trên mọi PR + schedule hàng tuần → bắt regression game-logic/security
+# ngay trong CI, không cần ai nhớ chạy tay.
+name: pan-gaming scan
+
+on:
+  pull_request:
+  push:
+    branches: [main, master]
+  schedule:
+    - cron: '0 2 * * 1'   # thứ 2 hàng tuần 02:00 UTC
+
+jobs:
+  game-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # git-secret-scan cần history
+
+      - name: pan-gaming repo-scan
+        run: bash .pan-gaming/scripts/repo-scan.sh . --no-fail | tee scan-report.txt
+        continue-on-error: true   # warn không fail; 🔴 vẫn hiện trong log
+
+      - name: Fail nếu có 🔴 BLOCK
+        run: |
+          if grep -q '🔴 BLOCK: [1-9]' scan-report.txt; then
+            echo "::error::pan-gaming tìm thấy BLOCK findings — xem scan-report.txt"
+            exit 1
+          fi
+          echo "✅ Không có BLOCK finding"
+
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pan-gaming-report
+          path: scan-report.txt
+          retention-days: 30

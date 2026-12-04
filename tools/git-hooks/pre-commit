@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# pan-gaming pre-commit hook — game-lint + save-audit trên staged code files
+# Cài: cp tools/git-hooks/pre-commit .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit
+# Hoặc: bash tools/install.sh <project> --hook
+set -u
+
+ROOT="$(git rev-parse --show-toplevel 2>/dev/null)" || exit 0
+SCRIPTS="$ROOT/.pan-gaming/scripts"
+[ -d "$SCRIPTS" ] || SCRIPTS="$ROOT/scripts"
+[ -d "$SCRIPTS" ] || { echo "pan-gaming: không tìm thấy scripts — bỏ qua"; exit 0; }
+
+STAGED=$(git diff --cached --name-only --diff-filter=ACM | \
+  grep -iE '\.(cs|gd|js|jsx|ts|tsx|rs|cpp|cc|cxx|h|hpp|java|kt|swift|lua|gdshader)$' || true)
+[ -z "$STAGED" ] && exit 0
+
+FAIL=0
+for f in $STAGED; do
+  [ -f "$ROOT/$f" ] || continue
+  OUT=$(bash "$SCRIPTS/game-lint.sh" "$ROOT/$f" --no-fail 2>&1)
+  if printf '%s' "$OUT" | grep -qE '🔴 [^ ].*:[0-9]+:'; then
+    printf '%s\n' "$OUT" | grep -E '🔴'
+    FAIL=1
+  fi
+  OUT2=$(bash "$SCRIPTS/save-audit.sh" "$ROOT/$f" --no-fail 2>&1)
+  if printf '%s' "$OUT2" | grep -qE '🔴 [^ ].*SAVE-INTEGRITY'; then
+    printf '%s\n' "$OUT2" | grep -E '🔴|→'
+    FAIL=1
+  fi
+done
+
+if [ $FAIL -eq 1 ]; then
+  echo ""
+  echo "❌ COMMIT BỊ CHẶN: code game có 🔴 BLOCK (unseeded RNG / hardcode secret / save yếu)."
+  echo "   → Fix theo rules/RULES.md (G03/G04/G05)"
+  echo "   → Bypass khẩn cấp: git commit --no-verify (KHÔNG khuyến nghị)"
+  exit 1
+fi
+echo "✅ pan-gaming pre-commit: staged code files pass"
+exit 0

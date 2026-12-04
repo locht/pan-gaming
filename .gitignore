@@ -1,0 +1,98 @@
+# Build artifacts
+[Bb]uild/
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]in/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+[Mm]emoryCaptures/
+
+# IDE
+.vs/
+.vscode/
+.idea/
+*.csproj.user
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.booproj
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Unity
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+[Mm]emoryCaptures/
+Recordings/
+*.apk
+*.aab
+*.unitypackage
+*.app/
+crashlytics-build.properties
+
+# Godot
+.godot/
+.import/
+export.cfg
+export_presets.cfg.bak
+*.translation
+
+# Unreal
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+*.VC.db
+*.opensdf
+*.sdf
+*.cachefile
+
+# Web / JS
+node_modules/
+dist/
+build/
+.vite/
+*.local
+
+# Rust
+/target/
+
+# pan-gaming generated copies (không commit bản sync)
+# Giữ lại tuỳ project — uncomment nếu muốn ignore:
+# CLAUDE.md
+# .cursor/
+# .windsurfrules
+# .clinerules
+# .github/copilot-instructions.md
+# plugins/
+
+# Generated bởi tools/sync.sh — tái tạo bất cứ lúc nào, không commit
+.pan-gaming/
+.pan-security/
+.pan-uiux/
+plugins/
+CLAUDE.md
+.clinerules
+.cursor/
+.windsurf/
+.windsurfrules
+.devin/
+.github/copilot-instructions.md
+
+# Secrets — không bao giờ commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa*
+*credentials*

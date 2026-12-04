@@ -1,0 +1,19 @@
+# CI: chạy pan-gaming test suite trên mọi push/PR + định kỳ
+name: pan-gaming-tests
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: '0 2 * * 1'   # thứ 2 hàng tuần — repo-scan tự thân
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run test suite
+        run: bash tests/run-tests.sh
+      - name: Self-scan (repo-scan trên chính repo — warn only)
+        run: bash scripts/repo-scan.sh . --no-fail || true
+      - name: Shellcheck (nếu có)
+        run: shellcheck scripts/*.sh tools/*.sh tests/*.sh 2>/dev/null || echo "shellcheck không cài — bỏ qua"
