@@ -105,7 +105,8 @@ bash /tmp/pan-gaming/tools/install.sh <đường-dẫn-project-này>
 Sau đó đọc .pan-gaming/AGENTS.md và tuân thủ nó trong suốt session.
 ```
 
-Chạy lại lệnh install bất cứ lúc nào để cập nhật bản mới nhất.
+Chạy lại lệnh install bất cứ lúc nào để cập nhật bản mới nhất — hoặc từ
+project đã cài: `bash .pan-gaming/update.sh` (re-sync từ repo nguồn).
 
 > ⚠️ Có `install.sh` one-liner (`curl | bash`) cho ai muốn nhanh — chỉ dùng
 > với repo bạn tin, vì script chạy với quyền user:

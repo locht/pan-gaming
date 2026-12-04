@@ -61,4 +61,5 @@ git tag -f "v$NEW" && echo "✅ tag v$NEW"
 git push origin master --tags 2>&1 | tail -3
 
 echo ""
-echo "🎉 Đã release v$NEW"
+echo "🎉 Đã release v$NEW → GitHub Release tự tạo qua workflow"
+echo "   https://github.com/locht/pan-gaming/releases"

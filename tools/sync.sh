@@ -25,6 +25,23 @@ cp "$SRC"/references/*.md "$DST/.pan-gaming/references/" 2>/dev/null
 cp "$SRC"/agents/*.md "$DST/.pan-gaming/agents/" 2>/dev/null
 chmod +x "$DST/.pan-gaming/scripts/"*.sh 2>/dev/null
 
+# Ghi nguồn để client tự update: bash .pan-gaming/update.sh
+echo "$SRC" > "$DST/.pan-gaming/.source"
+cat > "$DST/.pan-gaming/update.sh" <<'UPD'
+#!/usr/bin/env bash
+# pan-gaming update — re-sync từ repo nguồn (.source)
+set -eu
+PACK="$(cd "$(dirname "$0")" && pwd)"
+PROJ="$(dirname "$PACK")"
+SRC="$(cat "$PACK/.source" 2>/dev/null || true)"
+if [ -z "$SRC" ] || [ ! -f "$SRC/tools/sync.sh" ]; then
+  echo "❌ Không tìm thấy repo nguồn (đã xóa/move?). Clone lại rồi chạy tools/install.sh." >&2
+  exit 1
+fi
+bash "$SRC/tools/sync.sh" "$PROJ"
+UPD
+chmod +x "$DST/.pan-gaming/update.sh"
+
 # 2. Claude Code — CLAUDE.md + plugin format
 #    QUAN TRỌNG: không ghi đè CLAUDE.md của plugin khác (pan-security, pan-uiux...).
 #    - Chưa có CLAUDE.md        → tạo standalone (header + full AGENTS.md)
